@@ -28,22 +28,26 @@ app.get('/api/verify', (req, res) => {
     return res.status(403).json({ valid: false });
   }
 
-  // Проверка HWID - привязка к устройству
-  if (license.hwid) {
-    if (license.hwid !== hwid) {
-      return res.status(403).json({ valid: false });
-    }
-  } else if (hwid) {
-    // Первое использование - привязываем к устройству
-    license.hwid = hwid;
-    licenses.set(apiKey, license);
-  }
-
+  // Проверка срока действия
   const now = new Date();
   const expiresAt = new Date(license.expires_at);
   
   if (now > expiresAt) {
-    return res.status(403).json({ valid: false });
+    return res.status(403).json({ valid: false, expired: true });
+  }
+
+  // Проверка HWID только если он передан (из клиента)
+  if (hwid) {
+    // Если HWID уже привязан
+    if (license.hwid) {
+      if (license.hwid !== hwid) {
+        return res.status(403).json({ valid: false });
+      }
+    } else {
+      // Первое использование - привязываем к устройству
+      license.hwid = hwid;
+      licenses.set(apiKey, license);
+    }
   }
 
   res.json({
