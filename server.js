@@ -10,6 +10,7 @@ const licenses = new Map();
 
 app.get('/api/verify', (req, res) => {
   const apiKey = req.headers['x-api-key'];
+  const hwid = req.headers['x-hwid'];
   
   if (!apiKey) {
     return res.status(401).json({ valid: false });
@@ -21,6 +22,17 @@ app.get('/api/verify', (req, res) => {
     return res.status(403).json({ valid: false });
   }
 
+  // Проверка HWID - привязка к устройству
+  if (license.hwid) {
+    if (license.hwid !== hwid) {
+      return res.status(403).json({ valid: false });
+    }
+  } else if (hwid) {
+    // Первое использование - привязываем к устройству
+    license.hwid = hwid;
+    licenses.set(apiKey, license);
+  }
+
   const now = new Date();
   const expiresAt = new Date(license.expires_at);
   
@@ -30,7 +42,8 @@ app.get('/api/verify', (req, res) => {
 
   res.json({
     valid: true,
-    expires_at: license.expires_at
+    expires_at: license.expires_at,
+    hwid: license.hwid
   });
 });
 
@@ -49,7 +62,8 @@ app.post('/api/admin/generate', (req, res) => {
   
   licenses.set(key, {
     expires_at: expiresAt.toISOString(),
-    created_at: new Date().toISOString()
+    created_at: new Date().toISOString(),
+    hwid: null
   });
 
   res.json({
