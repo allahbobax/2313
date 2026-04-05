@@ -12,106 +12,144 @@
         }
 
         body {
-            font-family: 'Courier New', monospace;
-            background: #000;
-            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #e0e0e0;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
         .container {
-            max-width: 800px;
-            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 40px;
-            border: 2px solid #fff;
-            padding: 20px;
+            margin-bottom: 50px;
+            animation: fadeIn 0.6s ease-out;
         }
 
         .header h1 {
-            font-size: 2em;
-            letter-spacing: 4px;
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 10px;
+            letter-spacing: 2px;
         }
 
         .header p {
-            opacity: 0.7;
-            font-size: 0.9em;
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #fff 0%, #ddd 100%);
+            color: #000;
+            border-color: #fff;
         }
 
         .panel {
-            border: 2px solid #fff;
-            padding: 30px;
-            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.6s ease-out;
         }
 
         .panel h2 {
-            margin-bottom: 20px;
-            font-size: 1.3em;
-            border-bottom: 1px solid #fff;
-            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 600;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 0.9em;
-            opacity: 0.8;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            color: #aaa;
+            font-weight: 500;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            background: #000;
-            border: 1px solid #fff;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
             color: #fff;
-            font-family: 'Courier New', monospace;
             font-size: 1em;
+            transition: all 0.3s ease;
         }
 
         input:focus, select:focus {
             outline: none;
-            border: 2px solid #fff;
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
         }
 
         button {
             width: 100%;
-            padding: 15px;
-            background: #fff;
+            padding: 16px;
+            background: linear-gradient(135deg, #fff 0%, #ddd 100%);
             color: #000;
             border: none;
-            font-family: 'Courier New', monospace;
-            font-size: 1em;
-            font-weight: bold;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            margin-top: 10px;
         }
 
         button:hover {
-            background: #000;
-            color: #fff;
-            border: 2px solid #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
         }
 
         button:active {
-            transform: scale(0.98);
+            transform: translateY(0);
         }
 
         .result {
-            margin-top: 20px;
-            padding: 15px;
-            border: 1px solid #fff;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
             display: none;
+            animation: slideUp 0.4s ease-out;
         }
 
         .result.show {
@@ -119,69 +157,87 @@
         }
 
         .result.success {
-            border-color: #0f0;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
             color: #0f0;
         }
 
         .result.error {
-            border-color: #f00;
-            color: #f00;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: #f66;
         }
 
         .key-display {
-            font-size: 1.2em;
-            letter-spacing: 2px;
-            margin: 10px 0;
-            padding: 10px;
-            background: #111;
-            border: 1px dashed #fff;
+            font-size: 1.4em;
+            letter-spacing: 3px;
+            margin: 15px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
             word-break: break-all;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
         }
 
         .licenses-list {
-            margin-top: 20px;
+            margin-top: 30px;
+            display: grid;
+            gap: 15px;
         }
 
         .license-item {
-            padding: 15px;
-            border: 1px solid #fff;
-            margin-bottom: 10px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .license-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
         }
 
         .license-item .key {
-            font-size: 1.1em;
+            font-size: 1.2em;
             letter-spacing: 2px;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            font-family: 'Courier New', monospace;
+            color: #fff;
         }
 
         .license-item .info {
-            font-size: 0.85em;
-            opacity: 0.7;
+            font-size: 0.9em;
+            color: #888;
+            line-height: 1.6;
         }
 
         .license-item .hwid {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .license-item .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
             font-size: 0.8em;
-            color: #888;
-            margin-top: 5px;
+            font-weight: 600;
+            margin-top: 10px;
         }
 
-        .tabs {
-            display: flex;
-            margin-bottom: -2px;
+        .license-item .status.active {
+            background: rgba(0, 255, 0, 0.2);
+            color: #0f0;
         }
 
-        .tab {
-            padding: 10px 20px;
-            background: #000;
-            border: 2px solid #fff;
-            border-bottom: none;
-            cursor: pointer;
-            margin-right: 5px;
-        }
-
-        .tab.active {
-            background: #fff;
-            color: #000;
+        .license-item .status.expired {
+            background: rgba(255, 0, 0, 0.2);
+            color: #f66;
         }
 
         .tab-content {
@@ -190,6 +246,75 @@
 
         .tab-content.active {
             display: block;
+        }
+
+        .admin-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .admin-toggle button {
+            width: auto;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.9em;
+        }
+
+        .admin-section {
+            display: none;
+            margin-bottom: 25px;
+        }
+
+        .admin-section.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex: 1;
+        }
+
+        .input-group button {
+            width: auto;
+            padding: 15px 30px;
         }
     </style>
 </head>
@@ -208,20 +333,22 @@
 
         <div id="generate" class="panel tab-content active">
             <h2>Generate License</h2>
-            <form onsubmit="generateKey(event)">
+            
+            <div class="admin-toggle">
+                <button onclick="toggleAdmin('generate')">Admin Access</button>
+            </div>
+
+            <div id="generate-admin" class="admin-section">
                 <div class="form-group">
                     <label for="admin-key">Admin Key</label>
-                    <input type="password" id="admin-key" required>
+                    <input type="password" id="admin-key" placeholder="Enter admin key">
                 </div>
+            </div>
+
+            <form onsubmit="generateKey(event)">
                 <div class="form-group">
                     <label for="days">Duration (days)</label>
-                    <select id="days">
-                        <option value="1">1 Day</option>
-                        <option value="7">7 Days</option>
-                        <option value="30" selected>30 Days</option>
-                        <option value="90">90 Days</option>
-                        <option value="365">365 Days</option>
-                    </select>
+                    <input type="number" id="days" min="1" max="3650" value="30" placeholder="Enter number of days">
                 </div>
                 <button type="submit">Generate Key</button>
             </form>
@@ -233,7 +360,7 @@
             <form onsubmit="verifyKey(event)">
                 <div class="form-group">
                     <label for="verify-key">License Key</label>
-                    <input type="text" id="verify-key" maxlength="15" required>
+                    <input type="text" id="verify-key" maxlength="15" placeholder="Enter 15-character key" style="text-transform: uppercase;">
                 </div>
                 <button type="submit">Verify</button>
             </form>
@@ -242,19 +369,31 @@
 
         <div id="list" class="panel tab-content">
             <h2>All Licenses</h2>
-            <form onsubmit="listKeys(event)">
-                <div class="form-group">
-                    <label for="list-admin-key">Admin Key</label>
-                    <input type="password" id="list-admin-key" required>
-                </div>
-                <button type="submit">Load Licenses</button>
-            </form>
+            
+            <div class="admin-toggle">
+                <button onclick="toggleAdmin('list')">Admin Access</button>
+            </div>
+
+            <div id="list-admin" class="admin-section">
+                <form onsubmit="listKeys(event)">
+                    <div class="form-group">
+                        <label for="list-admin-key">Admin Key</label>
+                        <div class="input-group">
+                            <input type="password" id="list-admin-key" placeholder="Enter admin key">
+                            <button type="submit">Load</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <div id="list-result" class="result"></div>
             <div id="licenses-list" class="licenses-list"></div>
         </div>
     </div>
 
     <script>
+        let adminKeyCache = '';
+
         function switchTab(tabName) {
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -263,11 +402,22 @@
             document.getElementById(tabName).classList.add('active');
         }
 
+        function toggleAdmin(section) {
+            const adminSection = document.getElementById(section + '-admin');
+            adminSection.classList.toggle('show');
+        }
+
         async function generateKey(e) {
             e.preventDefault();
-            const adminKey = document.getElementById('admin-key').value;
+            const adminKey = document.getElementById('admin-key').value || adminKeyCache;
             const days = document.getElementById('days').value;
             const result = document.getElementById('generate-result');
+
+            if (!adminKey) {
+                result.className = 'result show error';
+                result.textContent = '✗ Please enter admin key';
+                return;
+            }
 
             try {
                 const response = await fetch('/api/admin/generate', {
@@ -282,11 +432,12 @@
                 const data = await response.json();
 
                 if (response.ok) {
+                    adminKeyCache = adminKey;
                     result.className = 'result show success';
                     result.innerHTML = `
-                        <div>✓ License Generated Successfully</div>
+                        <div style="font-size: 1.1em; margin-bottom: 10px;">✓ License Generated Successfully</div>
                         <div class="key-display">${data.key}</div>
-                        <div>Expires: ${new Date(data.expires_at).toLocaleString()}</div>
+                        <div style="margin-top: 10px; opacity: 0.8;">Expires: ${new Date(data.expires_at).toLocaleString()}</div>
                     `;
                 } else {
                     result.className = 'result show error';
@@ -300,7 +451,7 @@
 
         async function verifyKey(e) {
             e.preventDefault();
-            const key = document.getElementById('verify-key').value;
+            const key = document.getElementById('verify-key').value.toUpperCase();
             const result = document.getElementById('verify-result');
 
             try {
@@ -314,10 +465,13 @@
 
                 if (data.valid) {
                     result.className = 'result show success';
+                    const expiresDate = new Date(data.expires_at);
+                    const daysLeft = Math.ceil((expiresDate - new Date()) / (1000 * 60 * 60 * 24));
                     result.innerHTML = `
-                        <div>✓ Valid License</div>
-                        <div>Expires: ${new Date(data.expires_at).toLocaleString()}</div>
-                        ${data.hwid ? `<div class="hwid">HWID: ${data.hwid}</div>` : '<div class="hwid">Not bound to device yet</div>'}
+                        <div style="font-size: 1.1em; margin-bottom: 10px;">✓ Valid License</div>
+                        <div style="margin: 10px 0;">Expires: ${expiresDate.toLocaleString()}</div>
+                        <div style="opacity: 0.8;">Days remaining: ${daysLeft}</div>
+                        ${data.hwid ? `<div class="hwid" style="margin-top: 15px;">Device: ${data.hwid}</div>` : '<div style="margin-top: 15px; opacity: 0.6;">Not bound to device yet</div>'}
                     `;
                 } else {
                     result.className = 'result show error';
@@ -331,9 +485,15 @@
 
         async function listKeys(e) {
             e.preventDefault();
-            const adminKey = document.getElementById('list-admin-key').value;
+            const adminKey = document.getElementById('list-admin-key').value || adminKeyCache;
             const result = document.getElementById('list-result');
             const list = document.getElementById('licenses-list');
+
+            if (!adminKey) {
+                result.className = 'result show error';
+                result.textContent = '✗ Please enter admin key';
+                return;
+            }
 
             try {
                 const response = await fetch('/api/admin/list', {
@@ -345,20 +505,25 @@
                 const data = await response.json();
 
                 if (response.ok) {
+                    adminKeyCache = adminKey;
                     result.className = 'result show success';
                     result.textContent = `✓ Found ${data.licenses.length} license(s)`;
                     
-                    list.innerHTML = data.licenses.map(lic => `
+                    list.innerHTML = data.licenses.map(lic => {
+                        const isActive = new Date(lic.expires_at) > new Date();
+                        const daysLeft = Math.ceil((new Date(lic.expires_at) - new Date()) / (1000 * 60 * 60 * 24));
+                        return `
                         <div class="license-item">
                             <div class="key">${lic.key}</div>
                             <div class="info">
                                 Created: ${new Date(lic.created_at).toLocaleString()}<br>
-                                Expires: ${new Date(lic.expires_at).toLocaleString()}<br>
-                                Status: ${new Date(lic.expires_at) > new Date() ? 'Active' : 'Expired'}
+                                Expires: ${new Date(lic.expires_at).toLocaleString()}
+                                ${isActive ? `<br>Days left: ${daysLeft}` : ''}
                             </div>
-                            ${lic.hwid ? `<div class="hwid">HWID: ${lic.hwid}</div>` : '<div class="hwid">Not bound</div>'}
+                            ${lic.hwid ? `<div class="hwid">Device: ${lic.hwid}</div>` : '<div class="hwid">Not bound</div>'}
+                            <div class="status ${isActive ? 'active' : 'expired'}">${isActive ? 'Active' : 'Expired'}</div>
                         </div>
-                    `).join('');
+                    `}).join('');
                 } else {
                     result.className = 'result show error';
                     result.textContent = '✗ ' + (data.error || 'Failed to load licenses');
@@ -370,6 +535,11 @@
                 list.innerHTML = '';
             }
         }
+
+        // Auto uppercase for verify key
+        document.getElementById('verify-key').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
     </script>
 </body>
 </html>
