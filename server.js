@@ -1,0 +1,71 @@
+import express from 'express';
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const ADMIN_KEY = process.env.ADMIN_KEY || "zALzLAHBOBAX228";
+
+app.use(express.json());
+
+const licenses = new Map();
+
+app.get('/api/verify', (req, res) => {
+  const apiKey = req.headers['x-api-key'];
+  
+  if (!apiKey) {
+    return res.status(401).json({ valid: false });
+  }
+
+  const license = licenses.get(apiKey);
+  
+  if (!license) {
+    return res.status(403).json({ valid: false });
+  }
+
+  const now = new Date();
+  const expiresAt = new Date(license.expires_at);
+  
+  if (now > expiresAt) {
+    return res.status(403).json({ valid: false });
+  }
+
+  res.json({
+    valid: true,
+    expires_at: license.expires_at
+  });
+});
+
+app.post('/api/admin/generate', (req, res) => {
+  const adminKey = req.headers['x-admin-key'];
+  
+  if (adminKey !== ADMIN_KEY) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const { days = 30 } = req.body;
+  
+  const key = generateKey();
+  const expiresAt = new Date();
+  expiresAt.setDate(expiresAt.getDate() + days);
+  
+  licenses.set(key, {
+    expires_at: expiresAt.toISOString(),
+    created_at: new Date().toISOString()
+  });
+
+  res.json({
+    key,
+    expires_at: expiresAt.toISOString()
+  });
+});
+
+function generateKey() {
+  let key = '';
+  for (let i = 0; i < 15; i++) {
+    key += Math.floor(Math.random() * 10);
+  }
+  return key;
+}
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
