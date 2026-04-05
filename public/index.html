@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bruno License Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border: 2px solid #fff;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+
+        .panel {
+            border: 2px solid #fff;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 1px solid #fff;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #fff;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border: 2px solid #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #fff;
+            color: #000;
+            border: none;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #fff;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            border-color: #0f0;
+            color: #0f0;
+        }
+
+        .result.error {
+            border-color: #f00;
+            color: #f00;
+        }
+
+        .key-display {
+            font-size: 1.2em;
+            letter-spacing: 2px;
+            margin: 10px 0;
+            padding: 10px;
+            background: #111;
+            border: 1px dashed #fff;
+            word-break: break-all;
+        }
+
+        .licenses-list {
+            margin-top: 20px;
+        }
+
+        .license-item {
+            padding: 15px;
+            border: 1px solid #fff;
+            margin-bottom: 10px;
+        }
+
+        .license-item .key {
+            font-size: 1.1em;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .license-item .info {
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        .license-item .hwid {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: -2px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #000;
+            border: 2px solid #fff;
+            border-bottom: none;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .tab.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BRUNO</h1>
+            <p>License Management System</p>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('generate')">Generate</div>
+            <div class="tab" onclick="switchTab('verify')">Verify</div>
+            <div class="tab" onclick="switchTab('list')">List All</div>
+        </div>
+
+        <div id="generate" class="panel tab-content active">
+            <h2>Generate License</h2>
+            <form onsubmit="generateKey(event)">
+                <div class="form-group">
+                    <label for="admin-key">Admin Key</label>
+                    <input type="password" id="admin-key" required>
+                </div>
+                <div class="form-group">
+                    <label for="days">Duration (days)</label>
+                    <select id="days">
+                        <option value="1">1 Day</option>
+                        <option value="7">7 Days</option>
+                        <option value="30" selected>30 Days</option>
+                        <option value="90">90 Days</option>
+                        <option value="365">365 Days</option>
+                    </select>
+                </div>
+                <button type="submit">Generate Key</button>
+            </form>
+            <div id="generate-result" class="result"></div>
+        </div>
+
+        <div id="verify" class="panel tab-content">
+            <h2>Verify License</h2>
+            <form onsubmit="verifyKey(event)">
+                <div class="form-group">
+                    <label for="verify-key">License Key</label>
+                    <input type="text" id="verify-key" maxlength="15" required>
+                </div>
+                <button type="submit">Verify</button>
+            </form>
+            <div id="verify-result" class="result"></div>
+        </div>
+
+        <div id="list" class="panel tab-content">
+            <h2>All Licenses</h2>
+            <form onsubmit="listKeys(event)">
+                <div class="form-group">
+                    <label for="list-admin-key">Admin Key</label>
+                    <input type="password" id="list-admin-key" required>
+                </div>
+                <button type="submit">Load Licenses</button>
+            </form>
+            <div id="list-result" class="result"></div>
+            <div id="licenses-list" class="licenses-list"></div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        async function generateKey(e) {
+            e.preventDefault();
+            const adminKey = document.getElementById('admin-key').value;
+            const days = document.getElementById('days').value;
+            const result = document.getElementById('generate-result');
+
+            try {
+                const response = await fetch('/api/admin/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Admin-Key': adminKey
+                    },
+                    body: JSON.stringify({ days: parseInt(days) })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    result.className = 'result show success';
+                    result.innerHTML = `
+                        <div>✓ License Generated Successfully</div>
+                        <div class="key-display">${data.key}</div>
+                        <div>Expires: ${new Date(data.expires_at).toLocaleString()}</div>
+                    `;
+                } else {
+                    result.className = 'result show error';
+                    result.textContent = '✗ ' + (data.error || 'Failed to generate key');
+                }
+            } catch (error) {
+                result.className = 'result show error';
+                result.textContent = '✗ Connection error';
+            }
+        }
+
+        async function verifyKey(e) {
+            e.preventDefault();
+            const key = document.getElementById('verify-key').value;
+            const result = document.getElementById('verify-result');
+
+            try {
+                const response = await fetch('/api/verify', {
+                    headers: {
+                        'X-API-Key': key
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.valid) {
+                    result.className = 'result show success';
+                    result.innerHTML = `
+                        <div>✓ Valid License</div>
+                        <div>Expires: ${new Date(data.expires_at).toLocaleString()}</div>
+                        ${data.hwid ? `<div class="hwid">HWID: ${data.hwid}</div>` : '<div class="hwid">Not bound to device yet</div>'}
+                    `;
+                } else {
+                    result.className = 'result show error';
+                    result.textContent = '✗ Invalid or Expired License';
+                }
+            } catch (error) {
+                result.className = 'result show error';
+                result.textContent = '✗ Connection error';
+            }
+        }
+
+        async function listKeys(e) {
+            e.preventDefault();
+            const adminKey = document.getElementById('list-admin-key').value;
+            const result = document.getElementById('list-result');
+            const list = document.getElementById('licenses-list');
+
+            try {
+                const response = await fetch('/api/admin/list', {
+                    headers: {
+                        'X-Admin-Key': adminKey
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    result.className = 'result show success';
+                    result.textContent = `✓ Found ${data.licenses.length} license(s)`;
+                    
+                    list.innerHTML = data.licenses.map(lic => `
+                        <div class="license-item">
+                            <div class="key">${lic.key}</div>
+                            <div class="info">
+                                Created: ${new Date(lic.created_at).toLocaleString()}<br>
+                                Expires: ${new Date(lic.expires_at).toLocaleString()}<br>
+                                Status: ${new Date(lic.expires_at) > new Date() ? 'Active' : 'Expired'}
+                            </div>
+                            ${lic.hwid ? `<div class="hwid">HWID: ${lic.hwid}</div>` : '<div class="hwid">Not bound</div>'}
+                        </div>
+                    `).join('');
+                } else {
+                    result.className = 'result show error';
+                    result.textContent = '✗ ' + (data.error || 'Failed to load licenses');
+                    list.innerHTML = '';
+                }
+            } catch (error) {
+                result.className = 'result show error';
+                result.textContent = '✗ Connection error';
+                list.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>

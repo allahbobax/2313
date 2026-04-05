@@ -1,10 +1,16 @@
 import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || "zALzLAHBOBAX228";
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 const licenses = new Map();
 
@@ -72,6 +78,23 @@ app.post('/api/admin/generate', (req, res) => {
   });
 });
 
+app.get('/api/admin/list', (req, res) => {
+  const adminKey = req.headers['x-admin-key'];
+  
+  if (adminKey !== ADMIN_KEY) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const licenseList = Array.from(licenses.entries()).map(([key, data]) => ({
+    key,
+    ...data
+  }));
+
+  res.json({
+    licenses: licenseList
+  });
+});
+
 function generateKey() {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   let key = '';
@@ -83,4 +106,5 @@ function generateKey() {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  console.log(`Web interface: http://localhost:${PORT}`);
 });
