@@ -336,10 +336,6 @@
 
             <form onsubmit="generateKey(event)">
                 <div class="form-group">
-                    <label for="admin-key">Admin Key</label>
-                    <input type="password" id="admin-key" placeholder="Enter admin key" required>
-                </div>
-                <div class="form-group">
                     <label for="days">Duration (days)</label>
                     <input type="number" id="days" min="1" max="3650" value="30" placeholder="Enter number of days">
                 </div>
@@ -363,13 +359,7 @@
         <div id="list" class="panel tab-content">
             <h2>All Licenses</h2>
 
-            <form onsubmit="listKeys(event)">
-                <div class="form-group">
-                    <label for="list-admin-key">Admin Key</label>
-                    <input type="password" id="list-admin-key" placeholder="Enter admin key" required>
-                </div>
-                <button type="submit">Load Licenses</button>
-            </form>
+            <button onclick="listKeys(event)" style="margin-top: 0;">Load Licenses</button>
 
             <div id="list-result" class="result"></div>
             <div id="licenses-list" class="licenses-list"></div>
@@ -377,6 +367,8 @@
     </div>
 
     <script>
+        const ADMIN_KEY = 'zALzLAHBOBAX228'; // Hardcoded admin key
+
         function switchTab(tabName) {
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -387,7 +379,6 @@
 
         async function generateKey(e) {
             e.preventDefault();
-            const adminKey = document.getElementById('admin-key').value;
             const days = document.getElementById('days').value;
             const result = document.getElementById('generate-result');
 
@@ -396,7 +387,7 @@
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-Admin-Key': adminKey
+                        'X-Admin-Key': ADMIN_KEY
                     },
                     body: JSON.stringify({ days: parseInt(days) })
                 });
@@ -456,14 +447,13 @@
 
         async function listKeys(e) {
             e.preventDefault();
-            const adminKey = document.getElementById('list-admin-key').value;
             const result = document.getElementById('list-result');
             const list = document.getElementById('licenses-list');
 
             try {
                 const response = await fetch('/api/admin/list', {
                     headers: {
-                        'X-Admin-Key': adminKey
+                        'X-Admin-Key': ADMIN_KEY
                     }
                 });
 
